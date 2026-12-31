@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+dist/
+server/data/*.db
+server/data/*.db-*
+server/data/.secret
+python-service/models/*.joblib
+python-service/models/*.json
+.env
+*.log
+*.tsbuildinfo
