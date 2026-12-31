@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Device Health Prognostics Framework
 
 A working full-stack prototype for continuous condition monitoring, threshold-based fault diagnosis, and machine-learning-assisted risk assessment of a laptop/computer.
@@ -6,6 +5,25 @@ A working full-stack prototype for continuous condition monitoring, threshold-ba
 **Live telemetry comes from the actual machine via `psutil`. No hardcoded readings, no fabricated sensor values, and no fake ML results.**
 
 ---
+## About
+
+A Device Health Prognostics Framework is a project designed to continuously monitor the health and performance of computer devices using real-time system information and historical data. Traditional device monitoring tools mainly display current resource usage, such as CPU, RAM, disk space, temperature and network activity. However, they may not provide a complete understanding of the device's overall health or indicate possible failures in advance.
+
+This project aims to overcome these limitations by developing an intelligent monitoring framework that collects, processes and analyses device health data using machine learning techniques. It identifies unusual usage patterns, detects possible fault conditions and estimates potential failure risks.
+
+The system generates a Device Health Score, displays the device's risk level and provides predictive alerts with maintenance recommendations. It also considers changes in system workload to avoid treating every sudden increase in resource usage as a device failure.
+
+## Freatures
+
+- Continuous Health Monitoring: Monitors CPU, RAM, disk usage, storage, temperature, battery and network activity.
+- Device Health Score: Generates an overall score representing the current health condition of the device.
+- Machine Learning Analysis: Uses machine learning techniques to analyse device behaviour and identify abnormal patterns.
+- Fault Detection: Identifies unusual resource usage and possible device fault conditions.
+- Early Failure Anticipation: Analyses historical and current device readings to identify potential failure risks.
+- Predictive Alerts: Provides early warnings when abnormal conditions or potential risks are identified.
+- Maintenance Recommendations: Suggests possible corrective actions to improve device performance and health.
+- Dynamic Workload Handling: Considers workload variations instead of treating every resource increase as a failure.
+- Interactive Dashboard: Displays device health information, usage statistics, alerts and monitoring results.
 
 ## Architecture
 
@@ -33,6 +51,21 @@ React + Vite + TypeScript + Tailwind + Chart.js + jsPDF  ── :5173
 See [`docs/CONTRACT.md`](docs/CONTRACT.md) for exact API/data contracts and [`docs/SPEC.md`](docs/SPEC.md) for the consolidated requirements.
 
 ---
+## Technologies Used
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Machine Learning | Python, Scikit-learn |
+| Data Collection | Psutil |
+| Data Processing | Pandas, NumPy |
+| ML Model Storage | Joblib |
+| Database | SQLite |
+| Visualisation | Chart.js |
+| PDF Generation | jsPDF |
+| Development | VS Code, Git, GitHub |
+
 
 ## Prerequisites
 
@@ -135,6 +168,72 @@ All `/api/*` endpoints except `/api/health` and `/api/auth/*` require `Authoriza
 - **`ModuleNotFoundError: pandas / sklearn`** — install exact pinned versions from `python-service/requirements.txt` with `python -m pip install`.
 - **Port already in use** — set `PYTHON_PORT` or `PORT` environment variables.
 - **Reset demo state** — delete `server/data/device_health.db` and `python-service/models/*.joblib`, then restart.
-=======
-# Device_Health_Monitoring
->>>>>>> cd7e456bbf950682050727c146d825d5d2c39201
+
+## Output
+
+<img width="1917" height="1057" alt="image" src="https://github.com/user-attachments/assets/95181d23-3cd0-4588-947e-5e191edbc752" />
+
+<img width="1917" height="1072" alt="image" src="https://github.com/user-attachments/assets/4bdd934b-086a-425e-a16f-d33fe52e7010" />
+
+<img width="1917" height="1058" alt="image" src="https://github.com/user-attachments/assets/8566522a-eedf-45b1-b2dd-d9977af11771" />
+
+## Result and impact
+
+The Device Health Prognostics Framework provides an integrated platform for continuous computer health monitoring, fault diagnosis and machine-learning-assisted risk assessment. It collects actual device information and analyses system behaviour to identify abnormal conditions and potential health risks.
+
+The framework provides the following outcomes:
+
+- Continuous monitoring of device resources using real-time system data.
+- Automatic calculation of the Device Health Score.
+- Identification of abnormal system behaviour through anomaly detection.
+- Threshold-based fault diagnosis and risk assessment.
+- Predictive alerts and maintenance recommendations.
+- Historical performance tracking through graphical visualisations.
+- Centralised monitoring information through an interactive dashboard.
+
+The project demonstrates how real-time system monitoring, machine learning and full-stack application development can be combined to support intelligent device health management.
+
+It also provides a foundation for future improvements in predictive maintenance and early failure anticipation.
+
+## Limitation and future enchancements
+### Limitation
+
+- No future failure prediction — no labelled real-world failure data; ML classifies rule-derived risk levels, not hardware failures.
+- High test scores reflect rule learning, not predictive accuracy for component failures.
+- Synthetic reference dataset may supplement training when live readings have fewer than 2 risk classes; provenance is reported.
+- Isolation Forest metrics are pseudo-evaluated on the full dataset (anomalies are unlabelled).
+- Sensor availability varies — temperature, battery health, and disk busy time may be unavailable and are excluded from scoring.
+- Tested on one Windows machine with default thresholds; not validated across diverse hardware or OSes.
+- Local single-device scope — SQLite storage, demo-level authentication, and a short observation window (models start untrained).
+
+### Future enhancements
+
+- Collect labelled real failure/maintenance data to enable genuine failure prediction and validation.
+- Add richer sensors (SMART disk health, thermal/battery interfaces, event logs) where supported.
+- Improve anomaly detection with labelled anomalies and proper held-out evaluation.
+- Calibrate per-hardware thresholds and support multi-device monitoring.
+- Explore Remaining Useful Life (RUL) estimation once failure-time data exists.
+- Improve maintenance recommendations using confirmed fault outcomes.
+- Test across more operating systems and hardware configurations; add scheduled reporting.
+
+## Research References
+
+1. C. Bhargava et al., “Review of Health Prognostics and Condition Monitoring of Electronic Components,” *IEEE Access*, vol. 8, pp. 75163–75183, 2020, doi: 10.1109/ACCESS.2020.2989410.
+
+2. K. A. Kaiser and N. Z. Gebraeel, “Predictive Maintenance Management Using Sensor-Based Degradation Models,” *IEEE Transactions on Systems, Man, and Cybernetics—Part A: Systems and Humans*, vol. 39, no. 4, pp. 840–849, Jul. 2009.
+
+3. A. K. S. Jardine, D. Lin, and D. Banjevic, “A Review on Machinery Diagnostics and Prognostics Implementing Condition-Based Maintenance,” *Mechanical Systems and Signal Processing*, vol. 20, no. 7, pp. 1483–1510, Oct. 2006.
+
+4. S. Zhao et al., “Health Assessment Method for Electronic Components Subject to Condition Monitoring and Hard Failure,” *IEEE Transactions on Instrumentation and Measurement*, vol. 68, no. 1, pp. 138–150, Jan. 2019.
+
+5. S. Mathew et al., “A Methodology for Assessing the Remaining Life of Electronic Products,” *International Journal of Performability Engineering*, vol. 2, no. 4, pp. 383–395, 2006.
+
+6. E. Hong and Y. Choe, “Latent Feature Decentralization Loss for One-Class Anomaly Detection,” *IEEE Access*, vol. 8, pp. 165658–165669, 2020, doi: 10.1109/ACCESS.2020.3022646.
+
+7. S. Potharaju et al., “A Two-Step Machine Learning Approach for Predictive Maintenance and Anomaly Detection in Environmental Sensor Systems,” *MethodsX*, vol. 14, Art. no. 103181, 2025.
+
+8. H. Darvishi, D. Ciuonzo, and P. Salvo Rossi, “A Machine-Learning Architecture for Sensor Fault Detection, Isolation and Accommodation in Digital Twins,” *IEEE Sensors Journal*, 2022.
+
+9. T. Berghout and M. Benbouzid, “A Systematic Guide for Predicting Remaining Useful Life with Machine Learning,” *Electronics*, vol. 11, no. 7, Art. no. 1125, 2022.
+
+10. M. S. Boukhryss et al., “From Uncertainty to Decision: An Intelligent Predictive Maintenance Approach Leveraging Fuzzy Bayesian Networks for Critical IT Components,” *IEEE Access*, vol. 14, pp. 60303–60321, 2026, doi: 10.1109/ACCESS.2026.3685169.
